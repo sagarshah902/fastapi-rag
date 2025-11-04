@@ -1,0 +1,15 @@
+fastapi==0.111.1
+uvicorn==0.23.2
+sqlmodel>=0.0.8
+pydantic-settings
+psycopg2-binary==2.9.7
+redis
+python-dotenv==1.0.0
+pdfminer.six==20221105
+nltk==3.8.1
+huggingface_hub==0.16.4
+sentence-transformers==2.2.2
+openai==0.28
+qdrant-client==1.15.1
+transformers>=4.35
+torch
