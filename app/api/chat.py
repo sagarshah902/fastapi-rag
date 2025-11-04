@@ -12,35 +12,35 @@ def query_chat(req: ChatRequest):
     session_id = req.session_id or "anon"
 
     try:
-        # 1️⃣ retrieve session history
+       
         history = get_session_history(session_id)
     except Exception as e:
         logger.error(f"Failed to get session history: {e}")
-        history = []  # fallback to empty history
+        history = [] 
 
     try:
-        # 2️⃣ retrieve docs
+        
         docs = retrieve_documents(req.query, top_k=req.top_k or 4)
     except Exception as e:
         logger.error(f"Failed to retrieve documents: {e}")
-        docs = []  # fallback to empty docs
+        docs = [] 
 
     try:
-        # 3️⃣ build prompt
+        
         prompt = build_prompt(req.query, docs, history)
     except Exception as e:
         logger.error(f"Failed to build prompt: {e}")
         raise HTTPException(status_code=500, detail="Error building prompt")
 
     try:
-        # 4️⃣ call LLM
+        
         answer = call_llm(prompt)
     except Exception as e:
         logger.error(f"Failed to call LLM: {e}")
         raise HTTPException(status_code=500, detail="Error generating response")
 
     try:
-        # 5️⃣ save messages to Redis
+        
         add_message_to_session(session_id, "user", req.query)
         add_message_to_session(session_id, "assistant", answer)
     except Exception as e:
